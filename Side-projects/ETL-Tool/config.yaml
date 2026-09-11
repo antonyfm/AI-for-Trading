@@ -1,0 +1,26 @@
+# Default ETL job configuration.
+#
+# Swap "extract.source" to "yahoo" (and provide ticker/start/end) to pull
+# live data instead of reading the bundled sample CSV.
+
+extract:
+  source: csv
+  path: data/raw/sample_prices.csv
+
+  # Example for live data instead of the block above:
+  # source: yahoo
+  # ticker: AAPL
+  # start: "2023-01-01"
+  # end: "2023-12-31"
+
+transform:
+  sma_window: 20
+
+load:
+  destination: csv
+  path: data/processed/prices_transformed.csv
+
+  # Example for SQLite instead of the block above:
+  # destination: sqlite
+  # db_path: data/processed/prices.db
+  # table: prices
